@@ -1,0 +1,37 @@
+{
+  "enforcementMode": "SHADOW",
+  "confidenceThreshold": 0.85,
+  "tier0BurstRpm": 300,
+  "ipsetV4": "ai_fw_v4",
+  "ipsetV6": "ai_fw_v6",
+  "allowlist": [
+    "127.0.0.1",
+    "::1",
+    "10.0.0.0/8",
+    "192.168.0.0/16"
+  ],
+  "activeProvider": "ollama",
+  "fallbackOrder": ["ollama", "gemini", "openai_compat"],
+  "providers": {
+    "ollama": {
+      "type": "ollama",
+      "baseUrl": "http://127.0.0.1:11434",
+      "model": "qwen2.5:7b",
+      "timeoutMs": 15000
+    },
+    "gemini": {
+      "type": "gemini",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "model": "gemini-2.5-flash",
+      "apiKeyEnv": "GEMINI_API_KEY",
+      "timeoutMs": 15000
+    },
+    "openai_compat": {
+      "type": "openai_compat",
+      "baseUrl": "https://api.openai.com/v1",
+      "model": "gpt-4o-mini",
+      "apiKeyEnv": "OPENAI_API_KEY",
+      "timeoutMs": 15000
+    }
+  }
+}
